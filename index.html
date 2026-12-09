@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alien://home</title>
+<meta name="claude:search" content="Личный сайт яхтсмена в стиле домашних страничек нулевых с инопланетной темой: звёздный рабочий стол, лаймовые пришельцы, окна как в старой операционной системе, панель задач и заставка с летающей головой пришельца. На нём прогноз ветра таблицей в духе Windguru, блог с поиском и тегами, гонки по годам, плейлист и ссылки на инстаграм и телеграм. Похоже на сайт с Geocities или страницу в ЖЖ.">
+<meta name="description" content="Миша Машункин: с 8 лет на яхте, рассказываю про парусный спорт и жизнь.">
+<meta property="og:title" content="Миша Машункин">
+<meta property="og:description" content="С 8 лет на яхте. Гонки, море, как туда попасть и как там ходить.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&display=swap">
+<style>
+/* VOICE occasion: личная страничка, шумная и тёплая, как сайт 2003 года
+   IDEA рабочий стол компьютера нулевых с заставкой-пришельцем, записи блога открыты окнами
+   PICTURE звёздный рабочий стол на всю ширину: иконки, зелёная планета с кольцом, тарелка, летающая голова пришельца
+   COLOUR чёрный космос, лайм пришельца, жёлтый, синие заголовки окон, бежевое тело окна
+   TYPE Press Start 2P для вывесок, Special Elite для стикера, Tahoma и Verdana для текста
+   LAYOUT ноутбук: иконки слева, окно приветствия по центру, панель задач снизу, ниже записи и колонка окон; телефон: иконки 3 в ряд, окно, записи, колонка */
+:root{color-scheme:dark;--bg:#050805;--lime:#9be21f;--yel:#ffe500;--xp:#0b4fd9;--beige:#ece9d8;--ink:#111;--lnk:#0645d6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:#eee;font:16px/1.55 Verdana,Tahoma,"DejaVu Sans",sans-serif;overflow-x:clip;background-color:var(--bg);background-image:radial-gradient(circle at 20px 30px,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 140px 90px,#cdf 0 1px,transparent 1.6px),radial-gradient(circle at 75px 160px,#fff 0 1.4px,transparent 2px),radial-gradient(circle at 200px 200px,var(--lime) 0 1px,transparent 1.6px),radial-gradient(circle at 250px 50px,var(--yel) 0 1.2px,transparent 1.8px),radial-gradient(circle at 110px 240px,#fff 0 .8px,transparent 1.4px);background-size:270px 260px;background-attachment:fixed}
+.wall{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.desk,main,footer{position:relative;z-index:1}
+.desk{min-height:540px;display:grid}
+.planet{position:absolute;right:0;bottom:46px;width:clamp(420px,58vw,1000px);transform:translate(26%,44%)}
+.saucer{position:absolute;top:clamp(16px,7vh,80px);right:clamp(16px,9vw,180px);width:clamp(120px,13vw,220px)}
+@media(min-width:900px){.desk{min-height:max(540px,min(calc(100svh - 46px),960px))}}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.ufo{position:absolute;left:0;top:0;width:clamp(76px,11vw,130px);color:var(--lime);will-change:transform}
+.ufo svg{display:block;width:100%;height:auto}
+.dk{position:relative;z-index:2;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:center;width:100%;max-width:1280px;margin:0 auto;padding:28px max(4vw,16px)}
+.icons{display:grid;grid-template-columns:repeat(2,96px);gap:12px 8px;align-self:start}
+.ico{display:grid;justify-items:center;align-content:start;gap:4px;padding:8px 2px;color:#fff;text-decoration:none;font:13px/1.25 Tahoma,Verdana,sans-serif;text-align:center;text-shadow:1px 1px 0 #000,0 0 4px #000;background:none;border:1px dotted transparent;cursor:pointer}
+.ico svg{width:48px;height:48px}
+.ico span{padding:1px 4px}
+.ico:hover span,.ico:focus-visible span{background:#0b3fc4;text-shadow:none}
+.ico:focus-visible{outline:none;border-color:#fff}
+.ico[aria-pressed=false] svg{opacity:.55}
+.hello{justify-self:center;width:min(100%,600px)}
+.task{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:6px;height:46px;background:linear-gradient(#3a7ff2,#2559d6 12%,#1f4fc4 85%,#1a3f9e);border-top:2px solid #6fa0ff}
+.start{display:flex;align-items:center;gap:6px;height:100%;padding:0 20px 0 12px;background:linear-gradient(#63c247,#3a9a24 15%,#2f8a1c 85%,#24701a);color:#fff;font:italic 700 19px Tahoma,sans-serif;text-shadow:1px 1px #123;border-radius:0 14px 14px 0;text-decoration:none}
+.start svg{width:22px;height:26px}
+.tb{display:flex;align-items:center;height:34px;padding:0 14px;background:#3c81f3;border:1px solid #1a3f9e;border-radius:3px;color:#fff;font:13px Tahoma,sans-serif;text-decoration:none;white-space:nowrap}
+.tb:hover{background:#5592f5}
+body{padding-bottom:46px}
+html{scroll-padding-bottom:56px}
+.tray{display:flex;align-items:center;gap:8px;height:100%;padding:0 14px;background:linear-gradient(#1290e8,#0c6fd0);border-right:1px solid #0a3d8f;color:#fff;font:13px Tahoma,sans-serif;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3f3;box-shadow:0 0 6px #3f3}
+#corner{color:var(--yel);font-weight:700}
+.win{background:var(--beige);color:var(--ink);border:3px solid var(--xp);border-radius:9px 9px 2px 2px;box-shadow:6px 6px 0 rgba(0,0,0,.65);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;min-height:34px;padding:3px 4px 3px 9px;background:linear-gradient(#4a93ff,#0a5ae6 14%,#0752d6 70%,#0a45bd);color:#fff;font:700 14px/1.2 Tahoma,sans-serif;text-shadow:1px 1px #0a2a77}
+.bar svg{width:18px;height:18px;flex:none}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.min{margin-left:auto;flex:none;width:34px;height:28px;border:1px solid #fff;border-radius:4px;background:linear-gradient(#6aa6ff,#2462dd);color:#fff;font:700 16px/1 Tahoma,sans-serif;cursor:pointer}
+.min:hover{background:linear-gradient(#8bbaff,#3a75ea)}
+.min:focus-visible,.chip:focus-visible,.lnk:focus-visible,.ll a:focus-visible,summary:focus-visible{outline:2px solid #f8b636;outline-offset:2px}
+.wb{padding:16px 18px}
+.stk{display:inline-block;background:var(--lime);color:#000;font:clamp(32px,5vw,48px)/1 "Special Elite","Courier New",monospace;text-shadow:.7px 0 0 #000,-.4px 0 0 #000;padding:12px 28px 10px;border:2px solid #000;border-radius:46% 54% 42% 58%/60% 46% 54% 40%;transform:rotate(-3deg);box-shadow:4px 4px 0 #000}
+.hello h1{font:clamp(18px,2.6vw,28px)/1.4 "Press Start 2P",monospace;margin:20px 0 12px;color:#0a2a8a;text-wrap:balance}
+.hello p{margin:0 0 10px;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.xb{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:linear-gradient(#fff,#ece9d8 85%,#d6d0bc);border:1px solid #003c74;border-radius:4px;color:#000;font:15px Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.xb:hover{box-shadow:inset 0 0 0 2px #f8b636}
+.xb:focus-visible{outline:1px dotted #000;outline-offset:-6px}
+.xb.go{background:linear-gradient(#e0ff9c,var(--lime) 60%,#74b812);font-weight:700}
+.xb.sm{min-height:36px;padding:0 12px;font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.fcol,.feed,.side{display:grid;gap:24px}
+.tools .wb{display:grid;gap:12px}
+#q{width:100%;min-height:44px;padding:10px 12px;font:16px Verdana,sans-serif;color:#000;background:#fff;border:1px solid #7f9db9}
+#q:focus{outline:2px solid #f8b636}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;padding:0 14px;font:14px Tahoma,sans-serif;color:#000;background:linear-gradient(#fff,#e3e1d6);border:1px solid #7a7a7a;border-radius:3px;cursor:pointer}
+.chip:hover{border-color:#f8b636}
+.chip[aria-pressed=true]{background:var(--lime);border-color:#000;font-weight:700}
+.note{font-size:13px;color:#4a4a4a;margin:0}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font-size:14px}
+.post .wb{background:#fff}
+.post h3{font:700 clamp(20px,2.4vw,26px)/1.2 Tahoma,Verdana,sans-serif;margin:0 0 4px;color:#0a2a8a;text-wrap:balance}
+.date{font-size:13px;color:#555;margin:0 0 14px;white-space:nowrap}
+.txt p,.txt ol{margin:0 0 12px;max-width:68ch}
+.txt li{margin-bottom:6px}
+.txt code{background:#f0eee4;padding:1px 4px;overflow-wrap:anywhere}
+summary{display:inline-block;margin:0 0 12px;color:var(--lnk);text-decoration:underline;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ "}
+details[open] summary::before{content:"▾ "}
+.lj{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:14px 0 0;padding:10px 12px;background:#f6f4ea;border:1px dashed #b9b39b;font-size:14px}
+.lj dt,.kv dt{font-weight:700}
+.lj dd,.kv dd{margin:0}
+.ptags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:14px}
+.ptags .chip{min-height:32px;padding:0 10px;font-size:13px}
+.post.mini .wb{display:none}
+.side .wb{font-size:15px}
+.ava{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ava svg{width:78px;height:94px;flex:none;color:var(--lime);background:var(--bg);border:3px solid var(--yel);border-radius:8px;padding:7px}
+.ava b{display:block;margin-bottom:8px;font:16px "Press Start 2P",monospace;font-weight:400}
+.on{display:flex;align-items:center;gap:6px;font-size:14px}
+.side p{margin:0}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:12px 0 0;font-size:14px}
+.cnt{display:flex;gap:4px;margin:8px 0}
+.cnt span{display:grid;place-items:center;width:34px;height:44px;background:#000;color:var(--lime);font:18px "Press Start 2P",monospace;border:2px inset #777}
+.lcd{background:#0b1a0b;color:var(--lime);font:13px/1.7 "Press Start 2P",monospace;padding:12px;border:2px inset #555;margin-bottom:12px}
+.lcd div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lcd div+div{color:var(--yel)}
+.lrow{display:flex;align-items:flex-end;gap:10px;margin-top:8px}
+#ltm{color:#fff;min-width:4ch}
+.lcd .eq{display:flex;flex:1;gap:3px;align-items:flex-end;height:30px}
+.eq i{transform-origin:bottom}
+#music.on .eq i{animation:eq .8s ease-in-out infinite alternate}
+#music.on .eq i:nth-child(2n){animation-duration:.6s}
+#music.on .eq i:nth-child(3n){animation-duration:1.1s;animation-delay:-.3s}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.ctl{display:flex;gap:6px;margin-bottom:12px}
+.pb{flex:1;justify-content:center;padding:0}
+.pb svg{width:18px;height:18px;fill:#000}
+.spe{margin-bottom:10px;min-height:80px}
+.spe iframe{display:block;border:0;border-radius:12px}
+.trk{display:block;width:100%;min-height:32px;padding:2px 0;background:none;border:0;color:#111;font:14px Verdana,sans-serif;text-align:left;cursor:pointer}
+.trk:hover{color:var(--lnk);text-decoration:underline}
+.trk:focus-visible{outline:2px solid #f8b636}
+.trk[aria-current=true]{font-weight:700;color:#0a2a8a}
+.pl a{color:var(--lnk)}
+.eq i{flex:1;background:linear-gradient(var(--yel),var(--lime) 45%)}
+.pl{margin:0;padding-left:22px;font-size:14px}
+.pl li{margin-bottom:4px}
+.arch{list-style:none;margin:0;padding:0;display:grid}
+.lnk{min-height:36px;padding:0;background:none;border:0;color:var(--lnk);font:15px Verdana,sans-serif;text-decoration:underline;text-align:left;cursor:pointer}
+.lnk[aria-pressed=true]{font-weight:700;color:#000;text-decoration:none;background:var(--lime);padding:0 6px}
+.uc{padding:14px;background:repeating-linear-gradient(45deg,var(--yel) 0 14px,#111 14px 28px);border:3px solid #000;box-shadow:6px 6px 0 rgba(0,0,0,.65)}
+.uc p{margin:0;padding:12px;background:#000;color:var(--yel);font:13px/1.7 "Press Start 2P",monospace;text-align:center}
+.full{margin-top:40px}
+.scroll{overflow-x:auto}
+.wind{margin-bottom:28px}
+.wind .wb{display:grid;gap:14px}
+.wtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.wtop .chips{gap:6px}
+.wnow{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;background:#0b1a0b;color:var(--lime);border:2px inset #555;padding:14px 18px}
+.wnow .big{font:clamp(34px,6vw,56px)/1 "Press Start 2P",monospace}
+.wnow .u{font:13px "Press Start 2P",monospace;color:var(--yel)}
+.wnow .bar-ar{width:56px;height:56px;color:var(--yel);flex:none}
+.wnow dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px 18px;margin:0;flex:1 1 300px}
+.wnow dt{font-size:13px;color:#cfe8b0}
+.wnow dd{margin:2px 0 0;font:15px/1.3 "Press Start 2P",monospace;color:#fff;white-space:nowrap}
+.wg{border-collapse:collapse;font:14px Tahoma,sans-serif;background:#fff;min-width:100%}
+.wg th,.wg td{border:1px solid #d5d0bd;padding:6px 0;text-align:center;min-width:38px;white-space:nowrap}
+.wg th:first-child{position:sticky;left:0;z-index:1;background:var(--beige);text-align:left;padding:6px 10px;min-width:124px}
+.wg .dh th{background:#0a3fc4;color:#fff}
+.wg .k{font-weight:700;font-variant-numeric:tabular-nums}
+.wg .d0{border-left:2px solid #0a3fc4}
+.wg .ar{display:inline-block;width:20px;height:20px;vertical-align:middle;color:#0a2a8a}
+.wmsg{margin:0;padding:12px;background:#fff;border:1px dashed #b9b39b}
+.wmsg a{color:var(--lnk)}
+.leg{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:13px}
+.leg span{min-width:34px;padding:3px 0;text-align:center;border:1px solid #bbb;font-weight:700;color:#000}
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px dashed #b9b39b}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl b{font:22px/1.3 "Press Start 2P",monospace;font-weight:400;color:#0a2a8a}
+.tl h3{margin:0 0 4px;font:700 19px/1.25 Tahoma,Verdana,sans-serif}
+.tl p{margin:0;max-width:68ch}
+.tl .next{margin-top:8px;padding:16px;background:#f1ffd6;border:2px dashed #000}
+.tl .btns{margin-top:12px}
+.fav .wb{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.ll{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ll a{color:var(--lnk);font-weight:700}
+.ll a:visited{color:#6b1fa8}
+.ll span{display:block;font-size:14px;color:#333}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.b88{display:grid;place-items:center;width:132px;height:48px;padding:2px 6px;font:700 13px/1.15 Tahoma,sans-serif;text-align:center;border:2px outset #ccc}
+footer{background:#000;border-top:3px solid var(--yel);padding:24px max(4vw,16px);font-size:14px;color:#ccc}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+footer p{margin:0;max-width:70ch}
+footer a{color:var(--yel)}
+@media(max-width:900px){.saucer{display:none}.cols{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.fav .wb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.tl b{font-size:16px}.desk{min-height:0}.dk{grid-template-columns:minmax(0,1fr);padding-top:18px}.icons{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.tb{display:none}.wb{padding:14px}.tray .lbl{display:none}}
+@media(min-width:1400px){.wrap{max-width:1560px}.cols{grid-template-columns:minmax(0,1fr) 400px;gap:32px}.post .wb{padding:22px 26px}.txt p,.txt ol{font-size:17px;max-width:76ch}.dk{max-width:1560px;grid-template-columns:260px minmax(0,1fr)}.icons{grid-template-columns:repeat(2,120px)}.ico{font-size:14px}.ico svg{width:64px;height:64px}.hello{width:min(100%,800px)}.hello .wb{padding:24px 30px}.hello p{font-size:18px}.hello .note{font-size:14px}.stk{font-size:62px}.hello h1{font-size:40px}.hello .xb{min-height:50px;font-size:17px;padding:0 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#music.on .eq i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b9bdc5"/><stop offset=".55" stop-color="#6e737c"/><stop offset="1" stop-color="#e9ebef"/></linearGradient>
+<linearGradient id="rain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset=".35" stop-color="#ffe600"/><stop offset=".65" stop-color="#4dff8a"/><stop offset="1" stop-color="#3fd2ff"/></linearGradient>
+<radialGradient id="pl" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#d4ff5e"/><stop offset=".45" stop-color="#74c416"/><stop offset="1" stop-color="#173f05"/></radialGradient>
+<pattern id="dth" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#ffe94d"/><rect width="2" height="2" fill="#f0c400"/><rect x="2" y="2" width="2" height="2" fill="#f0c400"/></pattern>
+<symbol id="al" viewBox="0 0 100 120"><path d="M50 5C80 5 95 27 95 50C95 77 67 99 50 115C33 99 5 77 5 50C5 27 20 5 50 5Z" fill="currentColor" stroke="#000" stroke-width="5"/><path d="M13 55C26 47 42 53 46 71C35 77 18 71 13 55Z" fill="#000"/><path d="M87 55C74 47 58 53 54 71C65 77 82 71 87 55Z" fill="#000"/><path d="M27 23C35 15 49 13 58 16" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="sp" viewBox="-10 -10 20 20"><path d="M0-10L2-2L10 0L2 2L0 10L-2 2L-10 0L-2-2Z" fill="currentColor"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 64 56"><path d="M4 10h20l5 6h31v34H4z" fill="#d9b300" stroke="#000" stroke-width="2"/><path d="M4 22h56l-4 28H4z" fill="url(#dth)" stroke="#000" stroke-width="2"/></symbol>
+<symbol id="ic-cd" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="url(#silver)" stroke="#333" stroke-width="2"/><path d="M32 32L52 9A29 29 0 0 1 61 30Z" fill="url(#rain)" opacity=".85"/><path d="M32 32L12 55A29 29 0 0 1 3 34Z" fill="url(#rain)" opacity=".85"/><circle cx="32" cy="32" r="11" fill="#e8e8e8" stroke="#888"/><circle cx="32" cy="32" r="5" fill="#000"/></symbol>
+<symbol id="ic-mon" viewBox="0 0 64 60"><rect x="6" y="3" width="52" height="40" rx="3" fill="#d6d2c4" stroke="#000" stroke-width="2"/><rect x="12" y="8" width="40" height="29" fill="#0a2fa8"/><rect x="17" y="13" width="18" height="12" fill="#fff" stroke="#000"/><rect x="17" y="13" width="18" height="3" fill="#2a5bd7"/><rect x="2" y="46" width="60" height="11" rx="2" fill="#c9c5b6" stroke="#000" stroke-width="2"/><rect x="8" y="50" width="5" height="3" fill="#2fbf3a"/><rect x="36" y="51" width="20" height="2" fill="#555"/></symbol>
+<symbol id="ic-hg" viewBox="0 0 48 64"><rect x="4" y="2" width="40" height="7" fill="#111" stroke="#fff"/><rect x="4" y="55" width="40" height="7" fill="#111" stroke="#fff"/><path d="M10 9h28v8L27 32l11 15v8H10v-8l11-15L10 17z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M15 15h18l-9 12z" fill="#000" opacity=".8"/><path d="M14 53h20l-10-10z" fill="#000"/></symbol>
+<symbol id="ic-star" viewBox="0 0 64 64"><path d="M32 4L39.6 23.5L60.5 24.7L44.4 38L49.6 58.3L32 47L14.4 58.3L19.6 38L3.5 24.7L24.4 23.5Z" fill="url(#silver)" stroke="#555" stroke-width="2" stroke-linejoin="round"/><path d="M32 34L39.6 23.5L60.5 24.7L44.4 38Z" fill="#555" opacity=".45"/><path d="M32 34L32 47L14.4 58.3L19.6 38Z" fill="#fff" opacity=".35"/></symbol>
+<symbol id="ic-win" viewBox="0 0 64 56"><rect x="3" y="3" width="58" height="50" fill="#fff" stroke="#000" stroke-width="2"/><rect x="3" y="3" width="58" height="11" fill="#0a3fc4"/><rect x="43" y="6" width="5" height="5" fill="#ccc"/><rect x="50" y="6" width="5" height="5" fill="#ccc"/><use href="#al" x="21" y="18" width="22" height="30" color="#9be21f"/></symbol>
+<symbol id="ic-wind" viewBox="0 0 64 64"><rect x="8" y="6" width="4" height="54" fill="#c9ccd1" stroke="#000"/><path d="M12 10L58 18V30L12 38Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M12 10L27 12.6V35.4L12 38Z" fill="#ff3b30"/><path d="M42 15.2L58 18V30L42 32.8Z" fill="#ff3b30"/></symbol>
+<symbol id="ic-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#2a7de1" stroke="#000" stroke-width="2"/><ellipse cx="32" cy="32" rx="12" ry="27" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M8 24c10 4 38 4 48 0M8 40c10 4 38 4 48 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M19 17c6-2 9 4 5 8s2 10-4 10-8-8-6-12z M39 34c6-4 12 0 10 6s-8 8-12 4 0-6 2-10z" fill="#6fe27a" stroke="#000" stroke-width="1.5"/></symbol>
+<symbol id="arr" viewBox="-10 -10 20 20"><path d="M0-9L6 6L0 2L-6 6Z" fill="currentColor"/></symbol>
+<symbol id="ic-note" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" fill="#fff" stroke="#000"/><rect x="2" y="1" width="12" height="3" fill="#3c7cf0"/><path d="M4 7h8M4 9.5h8M4 12h6" stroke="#556"/></symbol>
+</defs>
+</svg>
+
+
+<div class="wall" id="wall" aria-hidden="true">
+<svg class="sky" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<use href="#sp" x="140" y="50" width="22" height="22" color="#fff"/>
+<use href="#sp" x="420" y="110" width="14" height="14" color="#ffe500"/>
+<use href="#sp" x="640" y="36" width="26" height="26" color="#fff"/>
+<use href="#sp" x="700" y="290" width="16" height="16" color="#9be21f"/>
+<use href="#sp" x="300" y="420" width="20" height="20" color="#fff"/>
+<use href="#sp" x="1110" y="160" width="18" height="18" color="#fff"/>
+<use href="#sp" x="520" y="500" width="14" height="14" color="#ffe500"/>
+<use href="#sp" x="80" y="300" width="12" height="12" color="#fff"/>
+</svg>
+<svg class="planet" viewBox="0 0 1000 1000" aria-hidden="true">
+<g transform="rotate(-10 500 400)"><path d="M30 400A470 66 0 0 1 970 400" fill="none" stroke="#ffe500" stroke-width="12" opacity=".9"/></g>
+<circle cx="500" cy="500" r="300" fill="url(#pl)"/>
+<ellipse cx="410" cy="300" rx="46" ry="22" fill="#3d7f0c" opacity=".55"/>
+<ellipse cx="570" cy="260" rx="30" ry="14" fill="#3d7f0c" opacity=".55"/>
+<ellipse cx="630" cy="350" rx="56" ry="24" fill="#2f6a08" opacity=".55"/>
+<path d="M240 350A300 300 0 0 1 474 201" fill="none" stroke="#eaffaa" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+<g transform="rotate(-10 500 400)"><path d="M30 400A470 66 0 0 0 970 400" fill="none" stroke="#ffe500" stroke-width="12"/></g>
+</svg>
+<svg class="saucer" viewBox="-90 -10 180 170" aria-hidden="true"><g transform="rotate(-8)"><path d="M-46 30L-80 150H80L46 30Z" fill="#9be21f" opacity=".14"/><ellipse cx="0" cy="18" rx="70" ry="18" fill="url(#silver)" stroke="#222" stroke-width="3"/><path d="M-30 12A30 26 0 0 1 30 12Z" fill="#7ff0ff" fill-opacity=".8" stroke="#222" stroke-width="3"/><circle cx="-40" cy="22" r="4" fill="#ffe500"/><circle cx="-14" cy="26" r="4" fill="#ffe500"/><circle cx="14" cy="26" r="4" fill="#ffe500"/><circle cx="40" cy="22" r="4" fill="#ffe500"/></g></svg>
+<div class="ufo" id="ufo"><svg viewBox="0 0 100 120"><use href="#al"/></svg></div>
+</div>
+
+<header class="desk" id="desk">
+<div class="dk">
+<nav class="icons" aria-label="Разделы сайта">
+<a class="ico" href="#blog"><svg aria-hidden="true"><use href="#ic-folder"/></svg><span>Мой блог</span></a>
+<a class="ico" href="#about"><svg aria-hidden="true"><use href="#ic-mon"/></svg><span>Обо мне</span></a>
+<a class="ico" href="#wind"><svg aria-hidden="true"><use href="#ic-wind"/></svg><span>Ветер</span></a>
+<a class="ico" href="#races"><svg aria-hidden="true"><use href="#ic-star"/></svg><span>Гонки</span></a>
+<a class="ico" href="#spring"><svg aria-hidden="true"><use href="#ic-hg"/></svg><span>Весна 2027</span></a>
+<a class="ico" href="#music"><svg aria-hidden="true"><use href="#ic-cd"/></svg><span>Музыка</span></a>
+<a class="ico" href="#links"><svg aria-hidden="true"><use href="#ic-globe"/></svg><span>Избранное</span></a>
+<button class="ico" id="saver" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="#ic-win"/></svg><span>Заставка: вкл</span></button>
+</nav>
+<section class="win hello" aria-labelledby="h1">
+<div class="bar"><svg viewBox="0 0 100 120" aria-hidden="true" style="color:var(--lime)"><use href="#al"/></svg><span>добро пожаловать.html</span></div>
+<div class="wb">
+<div class="stk" aria-hidden="true">alien://</div>
+<h1 id="h1">Миша Машункин</h1>
+<p>С 8 лет на яхте. Рассказываю про парусный спорт и жизнь: гонки, море, как туда попасть и как там ходить.</p>
+<p class="note">Страничка в эфире с 9 декабря 2026 года.</p>
+<div class="btns"><a class="xb go" href="https://www.instagram.com/mike.mashunkin/" target="_blank" rel="noopener">Инстаграм</a><a class="xb" href="https://t.me/B205unty" target="_blank" rel="noopener">Телеграм-канал</a><a class="xb" href="#blog">Читать блог</a></div>
+</div>
+</section>
+</div>
+</header>
+
+<main class="wrap">
+<section class="win wind" id="wind" aria-label="Прогноз ветра">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-wind"/></svg><span id="wt">ветер.exe</span></div>
+<div class="wb">
+<div class="wtop"><div class="chips" id="spots" role="group" aria-label="Место"></div><a class="xb sm" id="windy" href="https://www.windy.com/" target="_blank" rel="noopener">Открыть в Windy</a></div>
+<div class="wnow" id="wnow" hidden></div>
+<div id="wbox"><p class="wmsg">Загружаю прогноз...</p></div>
+<div class="leg" aria-label="Шкала ветра в узлах"><span style="background:#fff">0</span><span style="background:#d6f5ff">5</span><span style="background:#9df0d6">8</span><span style="background:#6fe27a">11</span><span style="background:#d9f542">14</span><span style="background:#ffe500">17</span><span style="background:#ffb12b">20</span><span style="background:#ff6a2b">24</span><span style="background:#ff2f5e;color:#fff">28</span><span style="background:#c42bd9;color:#fff">33+</span>&nbsp;узлов</div>
+<p class="note">Прогноз Open-Meteo на трое суток, шаг 3 часа, время местное. Стрелка показывает, куда дует ветер.</p>
+</div>
+</section>
+<div class="cols">
+<div class="fcol" id="blog">
+<section class="win tools" aria-label="Поиск по блогу">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-folder"/></svg><span>Мой блог: все записи</span></div>
+<div class="wb">
+<input id="q" type="search" placeholder="Поиск по записям" aria-label="Поиск по записям" autocomplete="off">
+<div class="chips" id="chips"></div>
+<p class="state" id="state" hidden><span id="stt"></span><button class="xb sm" id="reset" type="button">Сбросить</button></p>
+<p class="note">Ролики живут в инсте. Тут то, что к ним не влезло.</p>
+</div>
+</section>
+<div class="feed" id="feed" aria-live="polite"></div>
+</div>
+
+<aside class="side">
+<section class="win" id="about">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-mon"/></svg><span>Обо мне</span></div>
+<div class="wb">
+<div class="ava"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#al"/></svg><div><b>Миша</b><span class="on"><i class="dot" aria-hidden="true"></i>в сети</span></div></div>
+<p>С 8 лет на яхте, двадцать лет в парусном спорте. Гоняюсь, хожу в море и рассказываю про это как есть: что получилось, что нет и почему.</p>
+<dl class="kv"><dt>Откуда:</dt><dd>Москва</dd><dt>Гоняюсь:</dt><dd>Москва и Турция</dd><dt>Сейчас:</dt><dd>зимний сезон разборов</dd></dl>
+</div>
+</section>
+<section class="win">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-win"/></svg><span>Счётчик</span></div>
+<div class="wb">
+<p>Твой заход по счёту:</p>
+<div class="cnt" id="cnt"></div>
+<p class="note">Считаются только заходы с этого браузера.</p>
+</div>
+</section>
+<section class="win" id="music">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-cd"/></svg><span>Сейчас в наушниках</span></div>
+<div class="wb">
+<div class="lcd"><div id="lt1">▶ 01 Icegergert, A-THIS 52</div><div id="lt2">Не виновен</div><div class="lrow"><span id="ltm">0:00</span><div class="eq" aria-hidden="true"><i style="height:40%"></i><i style="height:75%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:35%"></i></div></div></div>
+<div class="ctl" id="ctl" role="group" aria-label="Плеер"><button class="xb pb" id="prev" type="button" aria-label="Предыдущий трек"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2.5v12H3zM17 4v12L7 10z"/></svg></button><button class="xb pb go" id="play" type="button" aria-label="Играть"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg></button><button class="xb pb" id="next" type="button" aria-label="Следующий трек"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 4H17v12h-2.5zM3 4v12l10-6z"/></svg></button></div>
+<div class="spe" id="spw"><div id="sp-embed"></div></div>
+<ol class="pl" id="plist"></ol>
+<p class="note" id="pnote" style="margin-top:8px">Из моих любимых в Spotify. Без входа в Spotify играет отрывок 30 секунд.</p>
+</div>
+</section>
+<section class="win" id="archive">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-hg"/></svg><span>Архив</span></div>
+<div class="wb">
+<ul class="arch" id="arch"></ul>
+<p class="note" style="margin:12px 0 8px">Теги</p>
+<div class="chips" id="cloud"></div>
+</div>
+</section>
+<div class="uc"><p>Раздел «Фотки с регат» строится</p></div>
+</aside>
+</div>
+
+<section class="win full" id="races">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-star"/></svg><span>Гонки и море</span></div>
+<div class="wb">
+<ol class="tl">
+<li><b>2024</b><div><h3>Третье место на регате</h3><p>Гоняемся командой. В тот год взяли бронзу.</p></div></li>
+<li><b>2025</b><div><h3>Та же регата, без побед</h3><p>Не расстраиваемся и идём дальше. Команда крутая, все большие молодцы, каждому отдельный респект.</p></div></li>
+<li><b>2026</b><div><h3>Лето в Москве, осень в Черногории и Турции</h3><p>До сентября выходы на яхте в Москве, в октябре регаты в Черногории и Мармарисе. Летом же завёл блог и начал снимать сам.</p></div></li>
+<li class="next" id="spring"><b>2027</b><div><h3>Весна: для тех, кто хочет научиться ходить</h3><p>Готовлю кое-что для тех, кому мало просто попасть в море. Подробности первыми будут в телеграм-канале.</p><div class="btns"><a class="xb go" href="https://t.me/B205unty" target="_blank" rel="noopener">Телеграм-канал</a></div></div></li>
+</ol>
+</div>
+</section>
+
+<section class="win full fav" id="links">
+<div class="bar"><svg aria-hidden="true"><use href="#ic-star"/></svg><span>Избранное</span></div>
+<div class="wb">
+<ul class="ll">
+<li><a href="https://www.instagram.com/mike.mashunkin/" target="_blank" rel="noopener">Инстаграм @mike.mashunkin</a><span>Ролики про гонки, море и жизнь на борту.</span></li>
+<li><a href="https://t.me/B205unty" target="_blank" rel="noopener">Телеграм-канал</a><span>Подробности к роликам и то, что не влезло в рилс.</span></li>
+<li><a href="https://www.spacejam.com/1996/" target="_blank" rel="noopener">Space Jam, сайт 1996 года</a><span>Сайт из прошлого века, до сих пор онлайн и почти не тронут.</span></li>
+<li><a href="https://web.archive.org/" target="_blank" rel="noopener">Wayback Machine</a><span>Машина времени для сайтов: можно посмотреть, каким был любимый сайт в 2004 году.</span></li>
+</ul>
+<div>
+<p class="note">Кнопки для обмена ссылками</p>
+<div class="badges">
+<span class="b88" style="background:#000;color:var(--lime);border-color:var(--lime)">alien inside</span>
+<span class="b88" style="background:#0a3fc4;color:#fff">800×600</span>
+<span class="b88" style="background:var(--yel);color:#000">сделано в Блокноте</span>
+<span class="b88" style="background:linear-gradient(#fff,#9aa0a8);color:#000">без Flash</span>
+<span class="b88" style="background:#ff6ad5;color:#000">ветер в голове</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="in"><p>© 2026 Миша Машункин. Сделано вручную, душой в 2003-м. Лучше всего смотреть в 800×600 и с включёнными колонками.</p><a href="#top">Наверх ↑</a></div></footer>
+
+<div class="task" id="task">
+<a class="start" href="#desk"><svg viewBox="0 0 100 120" aria-hidden="true" style="color:var(--lime)"><use href="#al"/></svg>пуск</a>
+<div class="tray"><span id="corner" aria-live="polite"></span><i class="dot" aria-hidden="true"></i><span class="lbl">в сети</span> <span id="clk">--:--</span></div>
+<a class="tb" href="https://www.instagram.com/mike.mashunkin/" target="_blank" rel="noopener">Инстаграм</a>
+<a class="tb" href="https://t.me/B205unty" target="_blank" rel="noopener">Телеграм</a>
+
+</div>
+
+
+<script>
+{
+// Записи блога. Новая запись: скопируй блок и поставь его первым.
+const P=[
+{slug:'sait-v-efire',date:'2026-12-09',title:'Сайт в эфире!',tags:['новости'],mood:'торжественное',music:'Bianka, МОТ, «Абсолютно всё»',
+intro:'<p>Сделал себе домашнюю страничку, как в 2003-м, только без модема, который шипит при подключении.</p><p>Ролики остаются в инсте, короткие мысли в телеге. Сюда буду складывать то, что туда не влезает: разборы, ссылки и планы на сезон.</p>',
+more:'<p>Почему пришельцы, а не очередной аккуратный сайт с яхтой на закате? Потому что раньше интернет был смешнее. Каждый сам себе дизайнер, у каждого бегущая строка и пришелец на главной.</p>'},
+{slug:'zima-razbory',date:'2026-12-09',title:'Зимой разбираем, как ходить',tags:['обучение'],mood:'рабочее',music:'Oleg Miami, «Малышка»',
+intro:'<p>Летом главный вопрос был, как попасть в море. Зимой в море особо не выйдешь, поэтому меняю тему: не как попасть, а как ходить.</p>',
+more:'<p>В планах разборы ошибок, старт, обход знаков, чистый ветер и всё, что отличает нормального шкипера от новичка. Без умных слов там, где можно сказать проще.</p>'},
+{slug:'atlantika',date:'2026-08-07',title:'Два способа пересечь Атлантику',tags:['атлантика','ролики'],mood:'океанское',music:'Luna, «Лютики» (Izzamuzzic Remix)',
+intro:'<p>Ролик, после которого в блог пришла первая сотня человек. Через океан можно уйти, даже если своей лодки нет и денег на чартер тоже. Один из способов: попасть в экипаж за еду и работу руками.</p><p>Сам ролик лежит в <a href="https://www.instagram.com/mike.mashunkin/" target="_blank" rel="noopener">инсте</a>, подробности в <a href="https://t.me/B205unty" target="_blank" rel="noopener">телеграм-канале</a>.</p>'}
+];
+const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MI=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const $=s=>document.querySelector(s);
+const fmt=d=>{const[y,m,dd]=d.split('-');return `${+dd} ${MG[m-1]} ${y}`};
+const monL=m=>`${MI[+m.slice(5)-1]} ${m.slice(0,4)}`;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const p of P)p.plain=(p.title+' '+p.intro+' '+(p.more||'')).replace(/<[^>]+>/g,' ').toLowerCase();
+const tags=[...new Set(P.flatMap(p=>p.tags))];
+const mons=[...new Set(P.map(p=>p.date.slice(0,7)))];
+const st={tag:'',mon:'',q:''};
+const chip=t=>`<button class="chip" type="button" data-tag="${t}" aria-pressed="false">${t}</button>`;
+$('#chips').innerHTML=tags.map(chip).join('');
+$('#cloud').innerHTML=tags.map(chip).join('');
+$('#arch').innerHTML=mons.map(m=>`<li><button class="lnk" type="button" data-mon="${m}" aria-pressed="false">${monL(m)} (${P.filter(p=>p.date.startsWith(m)).length})</button></li>`).join('');
+const card=p=>`<article class="win post" id="p-${p.slug}"><div class="bar"><svg aria-hidden="true"><use href="#ic-note"/></svg><span>${p.slug}.txt</span><button class="min" type="button" aria-expanded="true" aria-label="Свернуть запись">_</button></div><div class="wb"><h3>${p.title}</h3><p class="date"><time datetime="${p.date}">${fmt(p.date)}</time></p><div class="txt">${p.intro}${p.more?`<details><summary>Читать дальше</summary>${p.more}</details>`:''}</div><dl class="lj"><dt>Настроение:</dt><dd>${p.mood}</dd><dt>Музыка:</dt><dd>${p.music}</dd></dl><div class="ptags">Теги: ${p.tags.map(t=>`<button class="chip" type="button" data-tag="${t}">${t}</button>`).join('')}</div></div></article>`;
+const empty=`<div class="win"><div class="bar"><svg aria-hidden="true"><use href="#ic-note"/></svg><span>ошибка.txt</span></div><div class="wb"><p>Ничего не нашлось. Похоже, пришельцы унесли эту запись. Попробуй другое слово или сбрось фильтр.</p></div></div>`;
+function render(){
+  const q=st.q.trim().toLowerCase();
+  const f=P.filter(p=>(!st.tag||p.tags.includes(st.tag))&&(!st.mon||p.date.startsWith(st.mon))&&(!q||p.plain.includes(q)));
+  $('#feed').innerHTML=f.length?f.map(card).join(''):empty;
+  for(const b of document.querySelectorAll('#chips [data-tag],#cloud [data-tag]'))b.setAttribute('aria-pressed',b.dataset.tag===st.tag);
+  for(const b of document.querySelectorAll('[data-mon]'))b.setAttribute('aria-pressed',b.dataset.mon===st.mon);
+  const bits=[];
+  if(st.tag)bits.push(`тег «${st.tag}»`);
+  if(st.mon)bits.push(monL(st.mon));
+  if(q)bits.push(`поиск «${st.q.trim()}»`);
+  $('#stt').textContent='Фильтр: '+bits.join(', ');
+  $('#state').hidden=!bits.length;
+}
+const toBlog=el=>{if(!el.closest('.tools'))$('#blog').scrollIntoView({behavior:rm?'auto':'smooth'})};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-tag],[data-mon],.min,#reset');
+  if(!b)return;
+  if(b.classList.contains('min')){const a=b.closest('.post'),m=a.classList.toggle('mini');b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',m?'Развернуть запись':'Свернуть запись');b.textContent=m?'□':'_';return}
+  if(b.id==='reset'){st.tag='';st.mon='';st.q='';$('#q').value='';render();return}
+  if(b.dataset.tag){st.tag=st.tag===b.dataset.tag?'':b.dataset.tag;render();toBlog(b);return}
+  if(b.dataset.mon){st.mon=st.mon===b.dataset.mon?'':b.dataset.mon;render();toBlog(b)}
+});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+render();
+
+// Ветер: прогноз Open-Meteo (как в Килватере), таблица в духе Windguru
+const SP=[{n:'Строгино',la:55.795,lo:37.415},{n:'Мармарис',la:36.84,lo:28.27},{n:'Тиват',la:42.43,lo:18.69}];
+const RU=['С','ССВ','СВ','ВСВ','В','ВЮВ','ЮВ','ЮЮВ','Ю','ЮЮЗ','ЮЗ','ЗЮЗ','З','ЗСЗ','СЗ','ССЗ'];
+const CS=[[0,'#ffffff'],[5,'#d6f5ff'],[8,'#9df0d6'],[11,'#6fe27a'],[14,'#d9f542'],[17,'#ffe500'],[20,'#ffb12b'],[24,'#ff6a2b'],[28,'#ff2f5e'],[33,'#c42bd9']];
+const BF=[1,4,7,11,17,22,28,34,41,48,56,64];
+const DN=['вс','пн','вт','ср','чт','пт','сб'];
+const pad=v=>String(v).padStart(2,'0');
+const num=v=>Number.isFinite(v)?Math.round(v):'';
+const rh=d=>RU[Math.round(d/22.5)%16];
+const kc=v=>{let c=CS[0][1];for(const[k,col]of CS)if(v>=k)c=col;return c};
+const bf=v=>{let b=0;while(b<12&&v>=BF[b])b++;return b};
+const arr=(d,cls)=>Number.isFinite(d)?`<svg class="${cls}" style="transform:rotate(${(Math.round(d)+180)%360}deg)" aria-label="${rh(d)}" role="img"><use href="#arr"/></svg>`:'';
+const wcache={};
+let spot=0;
+try{const v=+localStorage.getItem('alien-spot');if(SP[v])spot=v}catch(err){}
+$('#spots').innerHTML=SP.map((s,i)=>`<button class="chip" type="button" data-spot="${i}" aria-pressed="false">${s.n}</button>`).join('');
+$('#spots').addEventListener('click',e=>{const b=e.target.closest('[data-spot]');if(!b)return;spot=+b.dataset.spot;try{localStorage.setItem('alien-spot',spot)}catch(err){}loadWind()});
+function drawWind(f){
+  const h=f.hourly,t=h.time,off=f.utc_offset_seconds||0;
+  const l=new Date(Date.now()+off*1000);
+  let ni=t.indexOf(`${l.getUTCFullYear()}-${pad(l.getUTCMonth()+1)}-${pad(l.getUTCDate())}T${pad(l.getUTCHours())}:00`);
+  if(ni<0)ni=0;
+  const c=[];
+  for(let i=ni;i<t.length&&c.length<24;i++)if((+t[i].slice(11,13))%3===0)c.push(i);
+  const day=i=>t[i].slice(0,10);
+  const first=new Set(c.filter((i,j)=>j>0&&day(i)!==day(c[j-1])));
+  const g=[];
+  for(const i of c){if(g.length&&g[g.length-1].d===day(i))g[g.length-1].n++;else g.push({d:day(i),n:1})}
+  const dl=d=>{const[Y,M,D]=d.split('-').map(Number);return `${DN[new Date(Date.UTC(Y,M-1,D)).getUTCDay()]} ${D}`};
+  const td=(i,x,cls='',st='')=>`<td class="${cls}${first.has(i)?' d0':''}"${st?` style="${st}"`:''}>${x}</td>`;
+  const kn=(i,v)=>td(i,num(v),'k',`background:${kc(v)};color:${v>=28?'#fff':'#000'}`);
+  $('#wbox').innerHTML=`<div class="scroll"><table class="wg">
+<tr class="dh"><th>День</th>${g.map((x,j)=>`<th colspan="${x.n}"${j?' class="d0"':''}>${dl(x.d)}</th>`).join('')}</tr>
+<tr><th>Час</th>${c.map(i=>td(i,pad(+t[i].slice(11,13)))).join('')}</tr>
+<tr><th>Ветер, уз</th>${c.map(i=>kn(i,+h.wind_speed_10m[i])).join('')}</tr>
+<tr><th>Порывы, уз</th>${c.map(i=>kn(i,+h.wind_gusts_10m[i])).join('')}</tr>
+<tr><th>Направление</th>${c.map(i=>td(i,arr(+h.wind_direction_10m[i],'ar'))).join('')}</tr>
+<tr><th>Воздух, °C</th>${c.map(i=>td(i,num(+h.temperature_2m[i]))).join('')}</tr>
+<tr><th>Осадки, мм/ч</th>${c.map(i=>{const v=+h.precipitation[i];return td(i,v>=0.1?v.toFixed(1):'')}).join('')}</tr>
+</table></div>`;
+  const cu=f.current||{},ws=+cu.wind_speed_10m,dr=+cu.wind_direction_10m;
+  $('#wnow').innerHTML=`${arr(dr,'bar-ar')}<div><span class="big">${num(ws)}</span> <span class="u">уз сейчас</span></div><dl><div><dt>Порывы</dt><dd>${num(+cu.wind_gusts_10m)} уз</dd></div><div><dt>Откуда</dt><dd>${Number.isFinite(dr)?rh(dr):''}</dd></div><div><dt>По Бофорту</dt><dd>${Number.isFinite(ws)?bf(ws)+' б.':''}</dd></div><div><dt>Воздух</dt><dd>${num(+cu.temperature_2m)}°C</dd></div></dl>`;
+  $('#wnow').hidden=false;
+}
+async function loadWind(){
+  const i=spot,s=SP[i],wl=`https://www.windy.com/?${s.la},${s.lo},11`;
+  for(const b of document.querySelectorAll('[data-spot]'))b.setAttribute('aria-pressed',+b.dataset.spot===i);
+  $('#windy').href=wl;
+  $('#wt').textContent=`ветер.exe: ${s.n}`;
+  $('#wnow').hidden=true;
+  $('#wbox').innerHTML='<p class="wmsg">Загружаю прогноз...</p>';
+  try{
+    if(!wcache[i]){
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${s.la}&longitude=${s.lo}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,precipitation&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m&wind_speed_unit=kn&timezone=auto&forecast_days=4`);
+      if(!r.ok)throw new Error(r.status);
+      wcache[i]=await r.json();
+    }
+    if(spot===i)drawWind(wcache[i]);
+  }catch(err){
+    if(spot===i)$('#wbox').innerHTML=`<p class="wmsg">Не получилось загрузить прогноз. Проверь интернет или открой это место в <a href="${wl}" target="_blank" rel="noopener">Windy</a>.</p>`;
+  }
+}
+loadWind();
+
+// Плеер: официальный виджет Spotify (iFrame API), свои кнопки сверху
+const TR=[
+{a:'Icegergert, A-THIS 52',t:'Не виновен',id:'2WeDu0QB8FlNel61v1VnoG'},
+{a:'МОТ, Bianka',t:'Абсолютно всё',id:'6ofZUiViaPyY57Mv9ZaXiV'},
+{a:'Oleg Miami',t:'Малышка',id:'3IkTBiqAxhpJCD36vcxRnm'},
+{a:'Luna',t:'Лютики',id:'7AuRDN15PE0SemA2EG5rtM'},
+{a:'$uicideboy$',t:'...And to Those I Love, Thanks for Sticking Around',id:'30QR0ndUdiiMQMA9g1PGCm'}
+];
+const ICO={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg>'};
+let ti=0,ctl=null,want=false,playing=false,lastPos=0,dur=0,fb=false;
+const mmss=ms=>{const v=Math.max(0,Math.floor(ms/1000));return `${Math.floor(v/60)}:${pad(v%60)}`};
+const renderPl=links=>{$('#plist').innerHTML=TR.map((x,i)=>links?`<li><a href="https://open.spotify.com/track/${x.id}" target="_blank" rel="noopener">${x.a}, «${x.t}»</a></li>`:`<li><button class="trk" type="button" data-trk="${i}" aria-current="${i===ti}">${x.a}, «${x.t}»</button></li>`).join('')};
+const showTrk=()=>{const x=TR[ti];$('#lt1').textContent=`▶ ${pad(ti+1)} ${x.a}`;$('#lt2').textContent=x.t;for(const b of document.querySelectorAll('[data-trk]'))b.setAttribute('aria-current',+b.dataset.trk===ti)};
+const setPlaying=on=>{playing=on;$('#play').innerHTML=on?ICO.pause:ICO.play;$('#play').setAttribute('aria-label',on?'Пауза':'Играть');$('#music').classList.toggle('on',on)};
+const go=(i,start)=>{ti=(i+TR.length)%TR.length;showTrk();$('#ltm').textContent='0:00';lastPos=0;dur=0;if(start)want=true;if(ctl){ctl.loadUri('spotify:track:'+TR[ti].id);if(want)ctl.play()}};
+const fallback=()=>{if(ctl)return;fb=true;$('#ctl').hidden=true;$('#spw').hidden=true;renderPl(true);$('#pnote').textContent='Плеер Spotify не загрузился, треки откроются в Spotify.'};
+renderPl(false);
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-trk]');if(b)go(+b.dataset.trk,true)});
+$('#prev').addEventListener('click',()=>go(ti-1,true));
+$('#next').addEventListener('click',()=>go(ti+1,true));
+$('#play').addEventListener('click',()=>{if(ctl)ctl.togglePlay();else want=!want});
+window.onSpotifyIframeApiReady=api=>{
+  api.createController($('#sp-embed'),{uri:'spotify:track:'+TR[ti].id,width:'100%',height:80},c=>{
+    ctl=c;
+    if(fb){fb=false;$('#ctl').hidden=false;$('#spw').hidden=false;renderPl(false);$('#pnote').textContent='Из моих любимых в Spotify. Без входа в Spotify играет отрывок 30 секунд.'}
+    c.addListener('ready',()=>{if(want)c.play()});
+    c.addListener('playback_update',e=>{
+      const d=e.data||{};
+      if(d.duration)dur=d.duration;
+      if(d.isPaused&&playing&&dur&&lastPos>=dur-1500){setPlaying(false);go(ti+1,true);return}
+      if(!d.isPaused){lastPos=d.position||0;want=false}
+      setPlaying(!d.isPaused);
+      $('#ltm').textContent=mmss(d.position||0);
+    });
+    if(ti!==0||want)go(ti,want);
+  });
+};
+{const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;sc.onerror=fallback;document.body.append(sc);setTimeout(()=>{if(!ctl)fallback()},10000)}
+
+let n=1;
+try{n=(+localStorage.getItem('alien-visits')||0)+1;localStorage.setItem('alien-visits',n)}catch(err){n=1}
+const cnt=$('#cnt');
+cnt.innerHTML=String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('');
+cnt.setAttribute('aria-label',String(n));
+
+// Время посетителя. ponytail: браузер с защитой от слежки отдаёт часовой пояс UTC, тогда показываем Москву с пометкой
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+const utc=!tz||/^(Etc\/)?(UTC|GMT|UCT|Universal|Zulu)$/i.test(tz);
+const clk=new Intl.DateTimeFormat('ru-RU',utc?{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}:{hour:'2-digit',minute:'2-digit'});
+const tick=()=>{$('#clk').textContent=clk.format(new Date())+(utc?' мск':'')};
+tick();setInterval(tick,15000);
+
+// Заставка: голова пришельца летает по рабочему столу и меняет цвет на каждом ударе о край
+const wall=$('#wall'),desk=$('#desk'),ufo=$('#ufo'),saver=$('#saver'),corner=$('#corner');
+const cols=['#9be21f','#ffe500','#3fd2ff','#ff6ad5','#ffffff'];
+let x=60,y=40,vx=1,vy=1,ci=0,last=0,raf=0,ct=0;
+const place=()=>{ufo.style.transform=`translate(${x}px,${y}px)`};
+function step(t){
+  const dt=last?Math.min(48,t-last)/16.7:1;last=t;
+  const W=wall.clientWidth-ufo.offsetWidth,H=wall.clientHeight-46-ufo.offsetHeight;
+  const sp=W<500?1.3:2;
+  x+=vx*sp*dt;y+=vy*sp*dt;
+  let hx=false,hy=false;
+  if(x<0){x=0;vx=1;hx=true}else if(x>W){x=W;vx=-1;hx=true}
+  if(y<0){y=0;vy=1;hy=true}else if(y>H){y=H;vy=-1;hy=true}
+  if(hx||hy){ci=(ci+1)%cols.length;ufo.style.color=cols[ci]}
+  if(hx&&hy){corner.textContent='В угол!';clearTimeout(ct);ct=setTimeout(()=>{corner.textContent=''},3000)}
+  place();
+  raf=requestAnimationFrame(step);
+}
+const setSaver=on=>{
+  saver.setAttribute('aria-pressed',on);
+  saver.querySelector('span').textContent=on?'Заставка: вкл':'Заставка: выкл';
+  cancelAnimationFrame(raf);last=0;
+  if(on)raf=requestAnimationFrame(step);
+};
+saver.addEventListener('click',()=>setSaver(saver.getAttribute('aria-pressed')!=='true'));
+if(rm){x=Math.max(0,wall.clientWidth*.72-ufo.offsetWidth/2);y=24;place();setSaver(false)}else setSaver(true);
+}
+</script>
+</body>
+</html>
