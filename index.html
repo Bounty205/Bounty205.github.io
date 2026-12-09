@@ -40,7 +40,8 @@ body{margin:0;color:#eee;font:16px/1.55 Verdana,Tahoma,"DejaVu Sans",sans-serif;
 .ico:hover span,.ico:focus-visible span{background:#0b3fc4;text-shadow:none}
 .ico:focus-visible{outline:none;border-color:#fff}
 .ico[aria-pressed=false] svg{opacity:.55}
-.hello{justify-self:center;width:min(100%,520px)}
+.hello{justify-self:center;width:min(100%,600px)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-bottom:12px}
 .task{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:6px;height:46px;background:linear-gradient(#3a7ff2,#2559d6 12%,#1f4fc4 85%,#1a3f9e);border-top:2px solid #6fa0ff}
 .start{display:flex;align-items:center;gap:6px;height:100%;padding:0 20px 0 12px;background:linear-gradient(#63c247,#3a9a24 15%,#2f8a1c 85%,#24701a);color:#fff;font:italic 700 19px Tahoma,sans-serif;text-shadow:1px 1px #123;border-radius:0 14px 14px 0;text-decoration:none}
 .start svg{width:22px;height:26px}
@@ -60,9 +61,9 @@ html{scroll-padding-bottom:56px}
 .min:focus-visible,.chip:focus-visible,.lnk:focus-visible,.ll a:focus-visible,summary:focus-visible{outline:2px solid #f8b636;outline-offset:2px}
 .wb{padding:16px 18px}
 .stk{display:inline-block;background:var(--lime);color:#000;font:clamp(32px,5vw,48px)/1 "Special Elite","Courier New",monospace;text-shadow:.7px 0 0 #000,-.4px 0 0 #000;padding:12px 28px 10px;border:2px solid #000;border-radius:46% 54% 42% 58%/60% 46% 54% 40%;transform:rotate(-3deg);box-shadow:4px 4px 0 #000}
-.hello h1{font:clamp(18px,2.6vw,28px)/1.4 "Press Start 2P",monospace;margin:20px 0 12px;color:#0a2a8a;text-wrap:balance}
+.hello h1{flex:1 1 240px;font:clamp(18px,2.6vw,28px)/1.4 "Press Start 2P",monospace;margin:0;color:#0a2a8a;text-wrap:balance}
 .hello p{margin:0 0 10px;max-width:52ch}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .xb{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:linear-gradient(#fff,#ece9d8 85%,#d6d0bc);border:1px solid #003c74;border-radius:4px;color:#000;font:15px Tahoma,sans-serif;text-decoration:none;cursor:pointer}
 .xb:hover{box-shadow:inset 0 0 0 2px #f8b636}
 .xb:focus-visible{outline:1px dotted #000;outline-offset:-6px}
@@ -112,9 +113,9 @@ details[open] summary::before{content:"▾ "}
 #ltm{color:#fff;min-width:4ch}
 .lcd .eq{display:flex;flex:1;gap:3px;align-items:flex-end;height:30px}
 .eq i{transform-origin:bottom}
-#music.on .eq i{animation:eq .8s ease-in-out infinite alternate}
-#music.on .eq i:nth-child(2n){animation-duration:.6s}
-#music.on .eq i:nth-child(3n){animation-duration:1.1s;animation-delay:-.3s}
+#music.playing .eq i{animation:eq .8s ease-in-out infinite alternate}
+#music.playing .eq i:nth-child(2n){animation-duration:.6s}
+#music.playing .eq i:nth-child(3n){animation-duration:1.1s;animation-delay:-.3s}
 @keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 .ctl{display:flex;gap:6px;margin-bottom:12px}
 .pb{flex:1;justify-content:center;padding:0}
@@ -122,7 +123,7 @@ details[open] summary::before{content:"▾ "}
 .spe{margin-bottom:10px;min-height:80px}
 .spe iframe{display:block;border:0;border-radius:12px}
 .trk{display:block;width:100%;min-height:32px;padding:2px 0;background:none;border:0;color:#111;font:14px Verdana,sans-serif;text-align:left;cursor:pointer}
-.trk:hover{color:var(--lnk);text-decoration:underline}
+@media(hover:hover){.trk:hover{color:var(--lnk);text-decoration:underline}}
 .trk:focus-visible{outline:2px solid #f8b636}
 .trk[aria-current=true]{font-weight:700;color:#0a2a8a}
 .pl a{color:var(--lnk)}
@@ -181,8 +182,8 @@ footer a{color:var(--yel)}
 .up[hidden]{display:none}
 @media(max-width:900px){.saucer{display:none}.cols{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.fav .wb{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.tl b{font-size:16px}.desk{min-height:0}.dk{grid-template-columns:minmax(0,1fr);padding-top:18px}.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.icons .ico{width:auto}.tb{display:none}.wb{padding:14px}.tray .lbl{display:none}}
-@media(min-width:1400px){.wrap{max-width:1560px}.cols{grid-template-columns:minmax(0,1fr) 400px;gap:32px}.post .wb{padding:22px 26px}.txt p,.txt ol{font-size:17px;max-width:76ch}.dk{max-width:1560px}.icons .ico{width:112px}.ico{font-size:14px}.ico svg{width:64px;height:64px}.hello{width:min(100%,620px)}.hello .wb{padding:22px 26px}.hello p{font-size:17px}.hello .note{font-size:14px}.stk{font-size:52px}.hello h1{font-size:32px}.hello .xb{min-height:46px;font-size:16px;padding:0 18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#music.on .eq i{animation:none}}
+@media(min-width:1400px){.wrap{max-width:1560px}.cols{grid-template-columns:minmax(0,1fr) 400px;gap:32px}.post .wb{padding:22px 26px}.txt p,.txt ol{font-size:17px;max-width:76ch}.dk{max-width:1560px}.icons .ico{width:112px}.ico{font-size:14px}.ico svg{width:64px;height:64px}.hello{width:min(100%,800px)}.hello .wb{padding:20px 28px}.hello p{font-size:18px}.hello .note{font-size:14px}.stk{font-size:52px}.hello h1{font-size:36px}.hello .xb{min-height:48px;font-size:17px;padding:0 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#music.playing .eq i{animation:none}}
 </style>
 </head>
 <body>
@@ -247,8 +248,8 @@ footer a{color:var(--yel)}
 <section class="win hello" aria-labelledby="h1">
 <div class="bar"><svg viewBox="0 0 100 120" aria-hidden="true" style="color:var(--lime)"><use href="#al"/></svg><span>добро пожаловать.html</span></div>
 <div class="wb">
-<div class="stk" aria-hidden="true">alien://</div>
-<h1 id="h1">Миша Машункин</h1>
+<div class="hd"><div class="stk" aria-hidden="true">alien://</div>
+<h1 id="h1">Миша Машункин</h1></div>
 <p>С 8 лет на яхте. Рассказываю про парусный спорт и жизнь: гонки, море, как туда попасть и как там ходить.</p>
 <p class="note">Страничка в эфире с 9 декабря 2026 года.</p>
 <div class="btns"><a class="xb go" href="https://www.instagram.com/mike.mashunkin/" target="_blank" rel="noopener">Инстаграм</a><a class="xb" href="https://t.me/B205unty" target="_blank" rel="noopener">Телеграм-канал</a><a class="xb" href="#blog">Читать блог</a></div>
@@ -302,11 +303,11 @@ footer a{color:var(--yel)}
 <section class="win" id="music">
 <div class="bar"><svg aria-hidden="true"><use href="#ic-cd"/></svg><span>Сейчас в наушниках</span></div>
 <div class="wb">
-<div class="lcd"><div id="lt1">▶ 01 Icegergert, A-THIS 52</div><div id="lt2">Не виновен</div><div class="lrow"><span id="ltm">0:00</span><div class="eq" aria-hidden="true"><i style="height:40%"></i><i style="height:75%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:35%"></i></div></div></div>
+<div class="lcd"><div id="lt1">▶ 01 Luna, Izzamuzzic</div><div id="lt2">Лютики (Remix)</div><div class="lrow"><span id="ltm">0:00</span><div class="eq" aria-hidden="true"><i style="height:40%"></i><i style="height:75%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:65%"></i><i style="height:40%"></i><i style="height:20%"></i><i style="height:35%"></i></div></div></div>
 <div class="ctl" id="ctl" role="group" aria-label="Плеер"><button class="xb pb" id="prev" type="button" aria-label="Предыдущий трек"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2.5v12H3zM17 4v12L7 10z"/></svg></button><button class="xb pb go" id="play" type="button" aria-label="Играть"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg></button><button class="xb pb" id="next" type="button" aria-label="Следующий трек"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14.5 4H17v12h-2.5zM3 4v12l10-6z"/></svg></button></div>
 <div class="spe" id="spw"><div id="sp-embed"></div></div>
 <ol class="pl" id="plist"></ol>
-<p class="note" id="pnote" style="margin-top:8px">Из моих любимых в Spotify. Без входа в Spotify играет отрывок 30 секунд.</p>
+<p class="note" id="pnote" style="margin-top:8px">Последние пять лайков в моём Spotify. Без входа в Spotify играет отрывок 30 секунд.</p>
 </div>
 </section>
 <section class="win" id="archive">
@@ -488,18 +489,18 @@ loadWind();
 
 // Плеер: официальный виджет Spotify (iFrame API), свои кнопки сверху
 const TR=[
+{a:'Luna, Izzamuzzic',t:'Лютики (Remix)',id:'1d8J1llM5C1rBEBrtC0kBz'},
 {a:'Icegergert, A-THIS 52',t:'Не виновен',id:'2WeDu0QB8FlNel61v1VnoG'},
-{a:'МОТ, Bianka',t:'Абсолютно всё',id:'6ofZUiViaPyY57Mv9ZaXiV'},
-{a:'Oleg Miami',t:'Малышка',id:'3IkTBiqAxhpJCD36vcxRnm'},
-{a:'Luna',t:'Лютики',id:'7AuRDN15PE0SemA2EG5rtM'},
-{a:'$uicideboy$',t:'...And to Those I Love, Thanks for Sticking Around',id:'30QR0ndUdiiMQMA9g1PGCm'}
+{a:'Баста, Моя Мишель',t:'Если я буду танцевать',id:'0a5uxZi9k22xoQHZIu7R1g'},
+{a:'The Weeknd',t:'Wanderlust',id:'5OmX5lXxZ5sQgPuSHDn293'},
+{a:'Charlotte de Witte, CERES',t:'Amor',id:'4UhxekskWFXSv9ik933yBv'}
 ];
 const ICO={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg>',pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"/></svg>'};
 let ti=0,ctl=null,want=false,playing=false,lastPos=0,dur=0,fb=false;
 const mmss=ms=>{const v=Math.max(0,Math.floor(ms/1000));return `${Math.floor(v/60)}:${pad(v%60)}`};
 const renderPl=links=>{$('#plist').innerHTML=TR.map((x,i)=>links?`<li><a href="https://open.spotify.com/track/${x.id}" target="_blank" rel="noopener">${x.a}, «${x.t}»</a></li>`:`<li><button class="trk" type="button" data-trk="${i}" aria-current="${i===ti}">${x.a}, «${x.t}»</button></li>`).join('')};
 const showTrk=()=>{const x=TR[ti];$('#lt1').textContent=`▶ ${pad(ti+1)} ${x.a}`;$('#lt2').textContent=x.t;for(const b of document.querySelectorAll('[data-trk]'))b.setAttribute('aria-current',+b.dataset.trk===ti)};
-const setPlaying=on=>{playing=on;$('#play').innerHTML=on?ICO.pause:ICO.play;$('#play').setAttribute('aria-label',on?'Пауза':'Играть');$('#music').classList.toggle('on',on)};
+const setPlaying=on=>{playing=on;$('#play').innerHTML=on?ICO.pause:ICO.play;$('#play').setAttribute('aria-label',on?'Пауза':'Играть');$('#music').classList.toggle('playing',on)};
 const go=(i,start)=>{ti=(i+TR.length)%TR.length;showTrk();$('#ltm').textContent='0:00';lastPos=0;dur=0;if(start)want=true;if(ctl){ctl.loadUri('spotify:track:'+TR[ti].id);if(want)ctl.play()}};
 const fallback=()=>{if(ctl)return;fb=true;$('#ctl').hidden=true;$('#spw').hidden=true;renderPl(true);$('#pnote').textContent='Плеер Spotify не загрузился, треки откроются в Spotify.'};
 renderPl(false);
@@ -510,7 +511,7 @@ $('#play').addEventListener('click',()=>{if(ctl)ctl.togglePlay();else want=!want
 window.onSpotifyIframeApiReady=api=>{
   api.createController($('#sp-embed'),{uri:'spotify:track:'+TR[ti].id,width:'100%',height:80},c=>{
     ctl=c;
-    if(fb){fb=false;$('#ctl').hidden=false;$('#spw').hidden=false;renderPl(false);$('#pnote').textContent='Из моих любимых в Spotify. Без входа в Spotify играет отрывок 30 секунд.'}
+    if(fb){fb=false;$('#ctl').hidden=false;$('#spw').hidden=false;renderPl(false);$('#pnote').textContent='Последние пять лайков в моём Spotify. Без входа в Spotify играет отрывок 30 секунд.'}
     c.addListener('ready',()=>{if(want)c.play()});
     c.addListener('playback_update',e=>{
       const d=e.data||{};
