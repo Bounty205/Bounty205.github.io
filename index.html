@@ -177,6 +177,8 @@ footer{background:#000;border-top:3px solid var(--yel);padding:24px max(4vw,16px
 footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
 footer p{margin:0;max-width:70ch}
 footer a{color:var(--yel)}
+.up{position:fixed;right:max(2vw,12px);bottom:62px;z-index:49;box-shadow:2px 2px 0 #000}
+.up[hidden]{display:none}
 @media(max-width:900px){.saucer{display:none}.cols{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.fav .wb{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:6px}.tl b{font-size:16px}.desk{min-height:0}.dk{grid-template-columns:minmax(0,1fr);padding-top:18px}.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.icons .ico{width:auto}.tb{display:none}.wb{padding:14px}.tray .lbl{display:none}}
 @media(min-width:1400px){.wrap{max-width:1560px}.cols{grid-template-columns:minmax(0,1fr) 400px;gap:32px}.post .wb{padding:22px 26px}.txt p,.txt ol{font-size:17px;max-width:76ch}.dk{max-width:1560px}.icons .ico{width:112px}.ico{font-size:14px}.ico svg{width:64px;height:64px}.hello{width:min(100%,800px)}.hello .wb{padding:24px 30px}.hello p{font-size:18px}.hello .note{font-size:14px}.stk{font-size:62px}.hello h1{font-size:40px}.hello .xb{min-height:50px;font-size:17px;padding:0 22px}}
@@ -354,8 +356,9 @@ footer a{color:var(--yel)}
 </section>
 </main>
 
-<footer><div class="in"><p>© 2026 Миша Машункин. Сделано вручную, душой в 2003-м. Лучше всего смотреть в 800×600 и с включёнными колонками.</p><a href="#top">Наверх ↑</a></div></footer>
+<footer><div class="in"><p>© 2026 Миша Машункин. Сделано вручную, душой в 2003-м. Лучше всего смотреть в 800×600 и с включёнными колонками.</p><a href="#desk">Наверх ↑</a></div></footer>
 
+<a class="xb go up" id="up" href="#desk" hidden>Наверх ↑</a>
 <div class="task" id="task">
 <a class="start" href="#desk"><svg viewBox="0 0 100 120" aria-hidden="true" style="color:var(--lime)"><use href="#al"/></svg>пуск</a>
 <a class="tb" href="https://www.instagram.com/mike.mashunkin/" target="_blank" rel="noopener">Инстаграм</a>
@@ -521,6 +524,8 @@ window.onSpotifyIframeApiReady=api=>{
   });
 };
 {const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;sc.onerror=fallback;document.body.append(sc);setTimeout(()=>{if(!ctl)fallback()},10000)}
+
+{const up=$('#up'),f=()=>{up.hidden=scrollY<300};addEventListener('scroll',f,{passive:true});f()}
 
 let n=1;
 try{n=(+localStorage.getItem('alien-visits')||0)+1;localStorage.setItem('alien-visits',n)}catch(err){n=1}
